@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SuperheroExplorer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bf0b2a59da02c62800fb90c9127d592a58905451")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2a0d7e55f46fa91b1c425710ecf574898c656f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("SuperheroExplorer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SuperheroExplorer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

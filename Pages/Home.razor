@@ -35,7 +35,8 @@
                     class="form-control"
                     placeholder="Search Batman, Spider-Man..."
                     @bind="searchTerm"
-                    @bind:event="oninput" />
+                    @bind:event="oninput"
+                    @bind:after="ResetPage" />
             </div>
 
             <div class="col-md-4 mb-2">
@@ -51,7 +52,7 @@
 
             <div class="col-md-4 mb-2">
                 <label class="form-label">Sort characters</label>
-                <select class="form-select" @bind="selectedSort">
+                <select class="form-select" @bind="selectedSort" @bind:after="ResetPage">
                     <option value="Name">Name (A–Z)</option>
                     <option value="NameDescending">Name (Z–A)</option>
                     <option value="Strength">Strength (Highest first)</option>
@@ -74,7 +75,7 @@
         {
             <div class="row">
 
-                @foreach (var hero in FilteredSuperheroes.Take(24))
+                @foreach (var hero in PaginatedSuperheroes)
                 {
                     <div class="col-md-4 col-lg-3 mb-4">
 
@@ -113,12 +114,39 @@
                 }
 
             </div>
+
+            @if (FilteredSuperheroes.Count > 0)
+            {
+                <div class="d-flex justify-content-center align-items-center gap-3 mb-4">
+
+                    <button class="btn btn-outline-primary"
+                            @onclick="PreviousPage"
+                            disabled="@(currentPage == 1)">
+                        Previous
+                    </button>
+
+                    <span>
+                        Page @currentPage of @TotalPages
+                    </span>
+
+                    <button class="btn btn-outline-primary"
+                            @onclick="NextPage"
+                            disabled="@(currentPage >= TotalPages)">
+                        Next
+                    </button>
+
+                </div>
+            }
         }
     }
 
 </div>
 
 @code {
+    private int currentPage = 1;
+
+    private int pageSize = 24;
+
     private List<Superhero> superheroes = new();
 
     private bool isLoading = true;
@@ -169,6 +197,38 @@ private List<Superhero> FilteredSuperheroes
             };
         }
     }
+
+
+private int TotalPages =>
+    (int)Math.Ceiling(FilteredSuperheroes.Count / (double)pageSize);
+
+private List<Superhero> PaginatedSuperheroes =>
+    FilteredSuperheroes
+        .Skip((currentPage - 1) * pageSize)
+        .Take(pageSize)
+        .ToList();
+
+private void PreviousPage()
+{
+    if (currentPage > 1)
+    {
+        currentPage--;
+    }
+}
+
+private void NextPage()
+{
+    if (currentPage < TotalPages)
+    {
+        currentPage++;
+    }
+}
+
+private void ResetPage()
+{
+    currentPage = 1;
+}
+
 protected override async Task OnInitializedAsync()
     {
         try
