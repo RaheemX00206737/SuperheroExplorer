@@ -3,11 +3,17 @@
 @page "/"
 @using SuperheroExplorer.Models
 @using SuperheroExplorer.Services
+@using SuperheroExplorer.Pages.Components
 @inject SuperheroApiService SuperheroService
 
 <PageTitle>Superhero Explorer</PageTitle>
 
 <div class="container mt-4">
+    @if (selectedSuperhero is not null)
+    {
+        <SuperheroDetails Hero="selectedSuperhero"
+                        OnClose="CloseDetails" />
+    }
 
     <h1 class="mb-2">Superhero Universe Explorer</h1>
     <p class="text-muted">
@@ -79,7 +85,12 @@
                 {
                     <div class="col-md-4 col-lg-3 mb-4">
 
-                        <div class="card h-100 shadow-sm">
+                        <div class="card h-100 shadow-sm"
+                            style="cursor: pointer;"
+                            role="button"
+                            tabindex="0"
+                            @onclick="() => ShowDetails(hero)">
+
 
                             <img src="@(hero.Images?.Md ?? hero.Images?.Sm)"
                                  class="card-img-top"
@@ -158,6 +169,18 @@
     private string selectedPublisher = "All";
 
     private string selectedSort = "Name";
+
+    private Superhero? selectedSuperhero;
+
+    private void ShowDetails(Superhero hero)
+    {
+        selectedSuperhero = hero;
+    }
+
+    private void CloseDetails()
+    {
+        selectedSuperhero = null;
+    }
 
     private List<string> Publishers =>
         superheroes

@@ -1074,10 +1074,10 @@ C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\refint\SuperheroExplorer.dll
 C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\SuperheroExplorer.pdb
 C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\ref\SuperheroExplorer.dll
 C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\SuperheroExplorer.sourcelink.json
-C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.zrnao0mfew.wasm
-C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.lp9gibxhbp.pdb
-C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.zrnao0mfew.wasm.gz
-C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.lp9gibxhbp.pdb.gz
-C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\compressed\5iq6qrhll4-zrnao0mfew.gz
-C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\compressed\uvlyr57goe-lp9gibxhbp.gz
-C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\compressed\4th33c7x03-71k38n3nz8.gz
+C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.yz0wwrpm24.wasm
+C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.p1pd2p0u6z.pdb
+C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.yz0wwrpm24.wasm.gz
+C:\BlazorCA3\SuperheroExplorer\bin\Debug\net9.0\wwwroot\_framework\SuperheroExplorer.p1pd2p0u6z.pdb.gz
+C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\compressed\5iq6qrhll4-yz0wwrpm24.gz
+C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\compressed\uvlyr57goe-p1pd2p0u6z.gz
+C:\BlazorCA3\SuperheroExplorer\obj\Debug\net9.0\compressed\4th33c7x03-4vke3s1dnn.gz
