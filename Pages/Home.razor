@@ -27,34 +27,38 @@
     else
     {
         <!-- Search and filtering -->
+        
         <div class="row mb-4">
-
-            <div class="col-md-6 mb-2">
+            <div class="col-md-4 mb-2">
                 <label class="form-label">Search characters</label>
-
                 <input type="text"
-                       class="form-control"
-                       placeholder="Search Batman, Spider-Man..."
-                       @bind="searchTerm"
-                       @bind:event="oninput" />
+                    class="form-control"
+                    placeholder="Search Batman, Spider-Man..."
+                    @bind="searchTerm"
+                    @bind:event="oninput" />
             </div>
 
-            <div class="col-md-6 mb-2">
+            <div class="col-md-4 mb-2">
                 <label class="form-label">Filter by publisher</label>
-
                 <select class="form-select" @bind="selectedPublisher">
-
                     <option value="All">All publishers</option>
-
                     @foreach (var publisher in Publishers)
                     {
                         <option value="@publisher">@publisher</option>
                     }
-
                 </select>
             </div>
 
+            <div class="col-md-4 mb-2">
+                <label class="form-label">Sort characters</label>
+                <select class="form-select" @bind="selectedSort">
+                    <option value="Name">Name (A–Z)</option>
+                    <option value="NameDescending">Name (Z–A)</option>
+                    <option value="Strength">Strength (Highest first)</option>
+                </select>
+            </div>
         </div>
+
 
         <p class="mb-3">
             Found @FilteredSuperheroes.Count superheroes.
@@ -125,6 +129,8 @@
 
     private string selectedPublisher = "All";
 
+    private string selectedSort = "Name";
+
     private List<string> Publishers =>
         superheroes
             .Select(hero => hero.Biography?.Publisher)
@@ -134,18 +140,36 @@
             .OrderBy(publisher => publisher)
             .ToList();
 
-    private List<Superhero> FilteredSuperheroes =>
-        superheroes
-            .Where(hero =>
+
+private List<Superhero> FilteredSuperheroes
+    {
+        get
+        {
+            var results = superheroes.Where(hero =>
                 (string.IsNullOrWhiteSpace(searchTerm) ||
-                 hero.Name.Contains(searchTerm.Trim(),
+                hero.Name.Contains(searchTerm.Trim(),
                     StringComparison.OrdinalIgnoreCase))
                 &&
                 (selectedPublisher == "All" ||
-                 hero.Biography?.Publisher == selectedPublisher))
-            .ToList();
+                hero.Biography?.Publisher == selectedPublisher)
+            ).ToList();
 
-    protected override async Task OnInitializedAsync()
+            return selectedSort switch
+            {
+                "Name" => results.OrderBy(hero => hero.Name).ToList(),
+
+                "NameDescending" => results
+                    .OrderByDescending(hero => hero.Name).ToList(),
+
+                "Strength" => results
+                    .OrderByDescending(hero =>
+                        hero.Powerstats?.Strength ?? 0).ToList(),
+
+                _ => results
+            };
+        }
+    }
+protected override async Task OnInitializedAsync()
     {
         try
         {

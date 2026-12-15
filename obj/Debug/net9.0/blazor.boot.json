@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "SuperheroExplorer",
   "resources": {
-    "hash": "sha256-Zc3hhiubCO8fnpFIzFvvWXVr1tipGtGNaTzaWGPWQZg=",
+    "hash": "sha256-Y6Ixuh1d8vLNslPE6CDk4pqZeQpaRwXBBKqfUTARefk=",
     "fingerprinting": {
       "Microsoft.AspNetCore.Authorization.z6jo10m0rd.wasm": "Microsoft.AspNetCore.Authorization.wasm",
       "Microsoft.AspNetCore.Components.65wbz7t8mt.wasm": "Microsoft.AspNetCore.Components.wasm",
@@ -201,8 +201,8 @@
       "icudt_CJK.tjcz0u77k5.dat": "icudt_CJK.dat",
       "icudt_EFIGS.tptq2av103.dat": "icudt_EFIGS.dat",
       "icudt_no_CJK.lfu7j35m59.dat": "icudt_no_CJK.dat",
-      "SuperheroExplorer.cb3llj7e1h.wasm": "SuperheroExplorer.wasm",
-      "SuperheroExplorer.vu1mgbwbxe.pdb": "SuperheroExplorer.pdb"
+      "SuperheroExplorer.0jz62qya4i.wasm": "SuperheroExplorer.wasm",
+      "SuperheroExplorer.qdqzrv5gwl.pdb": "SuperheroExplorer.pdb"
     },
     "jsModuleNative": {
       "dotnet.native.9ih887ebfz.js": "sha256-oS7IRiQoVt9ThQ7Y2UM3XoeY0JqPD02cg9IvRdufn2w="
@@ -412,10 +412,10 @@
       "WindowsBase.vy2l5u79y6.wasm": "sha256-ufB9Mo5joMyUs3DzXWWBFFIZNEVrt6h9N5stYB6Oln4=",
       "mscorlib.xd6mv31d55.wasm": "sha256-1YSLR2eZt3ceALFV//vZUF2AloxVil3VlrW1zZYPSEI=",
       "netstandard.kaml52uspo.wasm": "sha256-HLEwBpLfzKw2/zGSVzHzFJxznCkt/WIjahrziiMrOpA=",
-      "SuperheroExplorer.cb3llj7e1h.wasm": "sha256-CFX5K/R0vkY57llYsLV6I5MoBpa2vyguD1+knAl0Nr0="
+      "SuperheroExplorer.0jz62qya4i.wasm": "sha256-XIMXdreGYcItpBtxyx/TuBD02tefNgVg627qSPnsEIQ="
     },
     "pdb": {
-      "SuperheroExplorer.vu1mgbwbxe.pdb": "sha256-GXEJgoyjj5Oid3+02Q5GOlA7h6CXCgPYncPgsNMKCVk="
+      "SuperheroExplorer.qdqzrv5gwl.pdb": "sha256-smhVULrAK5ec3Om5EOuBAQXOkurZXU+eobgMPRgrPaI="
     }
   },
   "cacheBootResources": true,
