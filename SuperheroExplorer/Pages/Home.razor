@@ -27,7 +27,12 @@
     else if (!string.IsNullOrEmpty(errorMessage))
     {
         <div class="alert alert-danger">
-            @errorMessage
+            <p>@errorMessage</p>
+
+            <button class="btn btn-danger"
+                    @onclick="LoadSuperheroesAsync">
+                Try again
+            </button>
         </div>
     }
     else
@@ -37,18 +42,24 @@
         <div class="row mb-4">
             <div class="col-md-4 mb-2">
                 <label class="form-label">Search characters</label>
-                <input type="text"
-                    class="form-control"
-                    placeholder="Search Batman, Spider-Man..."
-                    @bind="searchTerm"
-                    @bind:event="oninput"
-                    @bind:after="ResetPage" />
+                
+        <input type="text"
+            class="form-control"
+            placeholder="Search Batman, Spider-Man..."
+            maxlength="50"
+            @bind="searchTerm"
+            @bind:event="oninput"
+            @bind:after="ResetPage" />
+
+        <div class="form-text">
+            @searchTerm.Length / 50 characters
+        </div>
+
             </div>
 
             <div class="col-md-4 mb-2">
                 <label class="form-label">Filter by publisher</label>
-                <select class="form-select" @bind="selectedPublisher">
-                    <option value="All">All publishers</option>
+                <select id="publisherFilter" class="form-select" @bind="selectedPublisher">                    <option value="All">All publishers</option>
                     @foreach (var publisher in Publishers)
                     {
                         <option value="@publisher">@publisher</option>
@@ -58,8 +69,7 @@
 
             <div class="col-md-4 mb-2">
                 <label class="form-label">Sort characters</label>
-                <select class="form-select" @bind="selectedSort" @bind:after="ResetPage">
-                    <option value="Name">Name (A–Z)</option>
+                <select id="sortCharacters" class="form-select" @bind="selectedSort" @bind:after="ResetPage">                    <option value="Name">Name (A–Z)</option>
                     <option value="NameDescending">Name (Z–A)</option>
                     <option value="Strength">Strength (Highest first)</option>
                 </select>
@@ -92,11 +102,20 @@
                             @onclick="() => ShowDetails(hero)">
 
 
-                            <img src="@(hero.Images?.Md ?? hero.Images?.Sm)"
-                                 class="card-img-top"
-                                 alt="@hero.Name"
-                                 style="height: 220px; object-fit: contain;" />
-
+                            @if (!string.IsNullOrWhiteSpace(hero.Images?.Md ?? hero.Images?.Sm))
+                            {
+                                <img src="@(hero.Images?.Md ?? hero.Images?.Sm)"
+                                    class="card-img-top"
+                                    alt="@hero.Name"
+                                    style="height: 220px; object-fit: contain;" />
+                            }
+                            else
+                            {
+                                <div class="d-flex justify-content-center align-items-center bg-light"
+                                    style="height: 220px;">
+                                    <span class="text-muted">Image unavailable</span>
+                                </div>
+                            }
                             <div class="card-body">
 
                                 <h5 class="card-title">
@@ -192,75 +211,84 @@
             .ToList();
 
 
-private List<Superhero> FilteredSuperheroes
-    {
-        get
+    private List<Superhero> FilteredSuperheroes
         {
-            var results = superheroes.Where(hero =>
-                (string.IsNullOrWhiteSpace(searchTerm) ||
-                hero.Name.Contains(searchTerm.Trim(),
-                    StringComparison.OrdinalIgnoreCase))
-                &&
-                (selectedPublisher == "All" ||
-                hero.Biography?.Publisher == selectedPublisher)
-            ).ToList();
-
-            return selectedSort switch
+            get
             {
-                "Name" => results.OrderBy(hero => hero.Name).ToList(),
+                var results = superheroes.Where(hero =>
+                    (string.IsNullOrWhiteSpace(searchTerm) ||
+                    hero.Name.Contains(searchTerm.Trim(),
+                        StringComparison.OrdinalIgnoreCase))
+                    &&
+                    (selectedPublisher == "All" ||
+                    hero.Biography?.Publisher == selectedPublisher)
+                ).ToList();
 
-                "NameDescending" => results
-                    .OrderByDescending(hero => hero.Name).ToList(),
+                return selectedSort switch
+                {
+                    "Name" => results.OrderBy(hero => hero.Name).ToList(),
 
-                "Strength" => results
-                    .OrderByDescending(hero =>
-                        hero.Powerstats?.Strength ?? 0).ToList(),
+                    "NameDescending" => results
+                        .OrderByDescending(hero => hero.Name).ToList(),
 
-                _ => results
-            };
+                    "Strength" => results
+                        .OrderByDescending(hero =>
+                            hero.Powerstats?.Strength ?? 0).ToList(),
+
+                    _ => results
+                };
+            }
+        }
+
+
+    private int TotalPages =>
+        (int)Math.Ceiling(FilteredSuperheroes.Count / (double)pageSize);
+
+    private List<Superhero> PaginatedSuperheroes =>
+        FilteredSuperheroes
+            .Skip((currentPage - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+
+    private void PreviousPage()
+    {
+        if (currentPage > 1)
+        {
+            currentPage--;
         }
     }
 
-
-private int TotalPages =>
-    (int)Math.Ceiling(FilteredSuperheroes.Count / (double)pageSize);
-
-private List<Superhero> PaginatedSuperheroes =>
-    FilteredSuperheroes
-        .Skip((currentPage - 1) * pageSize)
-        .Take(pageSize)
-        .ToList();
-
-private void PreviousPage()
-{
-    if (currentPage > 1)
+    private void NextPage()
     {
-        currentPage--;
+        if (currentPage < TotalPages)
+        {
+            currentPage++;
+        }
     }
-}
 
-private void NextPage()
-{
-    if (currentPage < TotalPages)
+    private void ResetPage()
     {
-        currentPage++;
+        currentPage = 1;
     }
-}
 
-private void ResetPage()
-{
-    currentPage = 1;
-}
 
-protected override async Task OnInitializedAsync()
+    protected override async Task OnInitializedAsync()
     {
+        await LoadSuperheroesAsync();
+    }
+
+    private async Task LoadSuperheroesAsync()
+    {
+        isLoading = true;
+        errorMessage = "";
+
         try
         {
             superheroes = await SuperheroService.GetAllSuperheroesAsync();
         }
         catch (Exception ex)
         {
-            errorMessage = "Unable to load superheroes. Please try again later.";
+            errorMessage = "Unable to load superheroes. Please check your connection and try again.";
             Console.WriteLine(ex.Message);
         }
         finally
