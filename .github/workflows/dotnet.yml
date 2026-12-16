@@ -1,0 +1,46 @@
+
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build application
+        run: dotnet build SuperheroExplorer/SuperheroExplorer.csproj
+
+      - name: Install Playwright browsers
+        shell: pwsh
+        run: |
+          dotnet build SuperheroExplorer.Tests/SuperheroExplorer.Tests.csproj
+          pwsh SuperheroExplorer.Tests/bin/Debug/net9.0/playwright.ps1 install --with-deps chromium
+
+      - name: Start application
+        run: |
+          dotnet run --project SuperheroExplorer/SuperheroExplorer.csproj --no-build --urls http://localhost:5000 > app.log 2>&1 &
+          for i in {1..30}; do
+            if curl -s http://localhost:5000 > /dev/null; then
+              echo "Application is running"
+              exit 0
+            fi
+            sleep 2
+          done
+          cat app.log
+          exit 1
+
+      - name: Run tests
+        run: dotnet test SuperheroExplorer.Tests/SuperheroExplorer.Tests.csproj --no-build
