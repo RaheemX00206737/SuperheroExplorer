@@ -186,5 +186,79 @@ public class HomePageTests
         await firstCard.WaitForAsync();
     }
 
+    [Fact]
+    public async Task Search_NoResults_DisplaysNoCharacters()
+    {
+        using var playwright = await Playwright.CreateAsync();
 
+        await using var browser = await playwright.Chromium.LaunchAsync(
+            new BrowserTypeLaunchOptions
+            {
+                Headless = true
+            });
+
+        var page = await browser.NewPageAsync();
+
+        await page.GotoAsync("http://localhost:5000");
+
+        var searchBox = page.GetByPlaceholder(
+            "Search Batman, Spider-Man...");
+
+        await page.Locator(".card-title").First.WaitForAsync();
+
+        await searchBox.FillAsync("zzzxxyyzz123");
+
+        await page.WaitForFunctionAsync(
+            "() => document.querySelectorAll('.card-title').length === 0");
+
+        var characterCount = await page.Locator(".card-title").CountAsync();
+
+        Assert.Equal(0, characterCount);
+    }
+
+    [Fact]
+    public async Task Search_ResetsPaginationToFirstPage()
+    {
+        using var playwright = await Playwright.CreateAsync();
+
+        await using var browser = await playwright.Chromium.LaunchAsync(
+            new BrowserTypeLaunchOptions
+            {
+                Headless = true
+            });
+
+        var page = await browser.NewPageAsync();
+
+        await page.GotoAsync("http://localhost:5000");
+
+        var characterCards = page.Locator(".card-title");
+
+        await characterCards.First.WaitForAsync();
+
+        // Navigate to page 2
+        await page.Locator("#nextPage").ClickAsync();
+
+        await page.Locator("#pageIndicator")
+            .GetByText("Page 2")
+            .WaitForAsync();
+
+        // Search for Batman
+        var searchBox = page.GetByPlaceholder(
+            "Search Batman, Spider-Man...");
+
+        await searchBox.FillAsync("Batman");
+
+        // Confirm pagination resets to page 1
+        await page.Locator("#pageIndicator")
+            .GetByText("Page 1")
+            .WaitForAsync();
+
+        var names = await characterCards.AllTextContentsAsync();
+
+        Assert.NotEmpty(names);
+
+        Assert.All(names, name =>
+            Assert.Contains("Batman", name,
+                StringComparison.OrdinalIgnoreCase));
+    }
 }
