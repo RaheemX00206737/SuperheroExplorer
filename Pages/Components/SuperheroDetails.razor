@@ -36,17 +36,41 @@
                         </div>
 
                         <div class="col-md-7">
-                            <h5>Powerstats</h5>
-                            <table class="table table-sm">
-                                <tbody>
-                                    <tr><td>Intelligence</td><td>@(Hero.Powerstats?.Intelligence?.ToString() ?? "N/A")</td></tr>
-                                    <tr><td>Strength</td><td>@(Hero.Powerstats?.Strength?.ToString() ?? "N/A")</td></tr>
-                                    <tr><td>Speed</td><td>@(Hero.Powerstats?.Speed?.ToString() ?? "N/A")</td></tr>
-                                    <tr><td>Durability</td><td>@(Hero.Powerstats?.Durability?.ToString() ?? "N/A")</td></tr>
-                                    <tr><td>Power</td><td>@(Hero.Powerstats?.Power?.ToString() ?? "N/A")</td></tr>
-                                    <tr><td>Combat</td><td>@(Hero.Powerstats?.Combat?.ToString() ?? "N/A")</td></tr>
-                                </tbody>
-                            </table>
+                            
+                    <h5 class="mb-3">Powerstats</h5>
+
+                    @{
+                        var stats = new Dictionary<string, int?>
+                        {
+                            { "Intelligence", Hero.Powerstats?.Intelligence },
+                            { "Strength", Hero.Powerstats?.Strength },
+                            { "Speed", Hero.Powerstats?.Speed },
+                            { "Durability", Hero.Powerstats?.Durability },
+                            { "Power", Hero.Powerstats?.Power },
+                            { "Combat", Hero.Powerstats?.Combat }
+                        };
+                    }
+
+                    @foreach (var stat in stats)
+                    {
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-semibold">@stat.Key</span>
+                                <span>@(stat.Value?.ToString() ?? "N/A") / 100</span>
+                            </div>
+
+                            <div class="progress" style="height: 12px;">
+                                <div class="progress-bar"
+                                    role="progressbar"
+                                    style="width: @($"{Math.Clamp(stat.Value ?? 0, 0, 100)}%")"
+                                    aria-valuenow="@(stat.Value ?? 0)"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100">
+                                </div>
+                            </div>
+                        </div>
+                    }
+
                         </div>
                     </div>
 
