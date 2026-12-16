@@ -121,4 +121,70 @@ public class HomePageTests
         Assert.Equal(expectedNames, names);
     }
 
+
+    [Fact]
+    public async Task Pagination_NextButtonLoadsNextPage()
+    {
+        using var playwright = await Playwright.CreateAsync();
+
+        await using var browser = await playwright.Chromium.LaunchAsync(
+            new BrowserTypeLaunchOptions
+            {
+                Headless = true
+            });
+
+        var page = await browser.NewPageAsync();
+
+        await page.GotoAsync("http://localhost:5000");
+
+        var characterCards = page.Locator(".card-title");
+        await characterCards.First.WaitForAsync();
+
+        var firstPageNames = await characterCards.AllTextContentsAsync();
+
+        await page.Locator("#nextPage").ClickAsync();
+
+        await page.Locator("#pageIndicator")
+            .GetByText("Page 2")
+            .WaitForAsync();
+
+        var secondPageNames = await characterCards.AllTextContentsAsync();
+
+        Assert.NotEqual(firstPageNames, secondPageNames);
+    }
+
+
+
+    [Fact]
+    public async Task SuperheroCard_OpensAndClosesProfile()
+    {
+        using var playwright = await Playwright.CreateAsync();
+
+        await using var browser = await playwright.Chromium.LaunchAsync(
+            new BrowserTypeLaunchOptions
+            {
+                Headless = true
+            });
+
+        var page = await browser.NewPageAsync();
+
+        await page.GotoAsync("http://localhost:5000");
+
+        var firstCard = page.Locator(".card").First;
+        await firstCard.WaitForAsync();
+
+        var heroName = await firstCard.Locator(".card-title").InnerTextAsync();
+
+        await firstCard.ClickAsync();
+
+        await page.GetByText(heroName, new() { Exact = true })
+            .Last.WaitForAsync();
+
+        await page.GetByRole(AriaRole.Button, new() { Name = "Close profile" })
+            .ClickAsync();
+
+        await firstCard.WaitForAsync();
+    }
+
+
 }

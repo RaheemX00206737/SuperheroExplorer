@@ -149,17 +149,17 @@
             {
                 <div class="d-flex justify-content-center align-items-center gap-3 mb-4">
 
-                    <button class="btn btn-outline-primary"
+                    <button id="previousPage" class="btn btn-outline-primary"
                             @onclick="PreviousPage"
                             disabled="@(currentPage == 1)">
                         Previous
                     </button>
 
-                    <span>
+                    <span id="pageIndicator">
                         Page @currentPage of @TotalPages
                     </span>
 
-                    <button class="btn btn-outline-primary"
+                    <button id="nextPage" class="btn btn-outline-primary"
                             @onclick="NextPage"
                             disabled="@(currentPage >= TotalPages)">
                         Next
