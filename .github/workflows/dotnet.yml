@@ -1,5 +1,6 @@
 
-name: Build and Test
+
+name: Build, Test and Deploy
 
 on:
   push:
@@ -7,9 +8,17 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
-  build-and-test:
+  build-test-deploy:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
 
     steps:
       - name: Checkout repository
@@ -44,3 +53,26 @@ jobs:
 
       - name: Run tests
         run: dotnet test SuperheroExplorer.Tests/SuperheroExplorer.Tests.csproj --no-build
+
+      - name: Publish application
+        if: github.event_name == 'push'
+        run: |
+          dotnet publish SuperheroExplorer/SuperheroExplorer.csproj -c Release -o publish
+          sed -i 's|<base href="/" />|<base href="/SuperheroExplorer/" />|' publish/wwwroot/index.html
+          cp publish/wwwroot/index.html publish/wwwroot/404.html
+          touch publish/wwwroot/.nojekyll
+
+      - name: Configure GitHub Pages
+        if: github.event_name == 'push'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: publish/wwwroot
+
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
+        id: deployment
+        uses: actions/deploy-pages@v4
