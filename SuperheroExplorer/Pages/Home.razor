@@ -59,7 +59,7 @@
 
             <div class="col-md-4 mb-2">
                 <label class="form-label">Filter by publisher</label>
-                <select id="publisherFilter" class="form-select" @bind="selectedPublisher">                    <option value="All">All publishers</option>
+                <select id="publisherFilter" class="form-select" @bind="selectedPublisher" @bind:after="ResetPage">                    <option value="All">All publishers</option>
                     @foreach (var publisher in Publishers)
                     {
                         <option value="@publisher">@publisher</option>
@@ -78,13 +78,13 @@
 
 
         <p class="mb-3">
-            Found @FilteredSuperheroes.Count superheroes.
+            Found @FilteredSuperheroes.Count @(FilteredSuperheroes.Count == 1 ? "character" : "characters").
         </p>
 
         @if (FilteredSuperheroes.Count == 0)
         {
             <div class="alert alert-warning">
-                No superheroes found. Try another search.
+                No characters found. Try another search or filter.
             </div>
         }
         else
@@ -124,12 +124,12 @@
                                 </h5>
 
                                 <p class="text-muted mb-1">
-                                    @hero.Biography?.Publisher
+                                    @DisplayHelper.Publisher(hero.Biography?.Publisher)
                                 </p>
 
                                 <p class="mb-1">
                                     Alignment:
-                                    @(hero.Biography?.Alignment ?? "Unknown")
+                                    @DisplayHelper.OrUnknown(hero.Biography?.Alignment)
                                 </p>
 
                                 <p class="mb-0">
@@ -217,11 +217,11 @@
 
     private List<string> Publishers =>
         superheroes
-            .Select(hero => hero.Biography?.Publisher)
-            .Where(publisher => !string.IsNullOrWhiteSpace(publisher))
-            .Select(publisher => publisher!)
+            .Select(hero => DisplayHelper.Publisher(hero.Biography?.Publisher))
+            .Where(publisher => publisher != DisplayHelper.OtherPublisher)
             .Distinct()
             .OrderBy(publisher => publisher)
+            .Append(DisplayHelper.OtherPublisher)
             .ToList();
 
 
@@ -235,7 +235,7 @@
                         StringComparison.OrdinalIgnoreCase))
                     &&
                     (selectedPublisher == "All" ||
-                    hero.Biography?.Publisher == selectedPublisher)
+                    DisplayHelper.Publisher(hero.Biography?.Publisher) == selectedPublisher)
                 ).ToList();
 
                 return selectedSort switch

@@ -28,10 +28,10 @@
                                  class="img-fluid rounded"
                                  style="max-height: 380px; object-fit: contain;" />
 
-                            <h4 class="mt-3">@Hero.Biography?.FullName</h4>
-                            <p class="text-muted">@Hero.Biography?.Publisher</p>
+                            <h4 class="mt-3">@DisplayHelper.OrUnknown(Hero.Biography?.FullName)</h4>
+                            <p class="text-muted">@DisplayHelper.Publisher(Hero.Biography?.Publisher)</p>
                             <span class="badge bg-secondary">
-                                @(Hero.Biography?.Alignment ?? "Unknown")
+                                @DisplayHelper.OrUnknown(Hero.Biography?.Alignment)
                             </span>
                         </div>
 
@@ -77,28 +77,28 @@
                     <hr />
 
                     <h5>Biography</h5>
-                    <p><strong>Full name:</strong> @(Hero.Biography?.FullName ?? "Unknown")</p>
-                    <p><strong>Alter egos:</strong> @(Hero.Biography?.AlterEgos ?? "Unknown")</p>
-                    <p><strong>First alignment:</strong> @(Hero.Biography?.Alignment ?? "Unknown")</p>
-                    <p><strong>Publisher:</strong> @(Hero.Biography?.Publisher ?? "Unknown")</p>
+                    <p><strong>Full name:</strong> @DisplayHelper.OrUnknown(Hero.Biography?.FullName)</p>
+                    <p><strong>Alter egos:</strong> @DisplayHelper.OrUnknown(Hero.Biography?.AlterEgos)</p>
+                    <p><strong>First alignment:</strong> @DisplayHelper.OrUnknown(Hero.Biography?.Alignment)</p>
+                    <p><strong>Publisher:</strong> @DisplayHelper.Publisher(Hero.Biography?.Publisher)</p>
 
                     <hr />
 
                     <h5>Appearance</h5>
-                    <p><strong>Gender:</strong> @(Hero.Appearance?.Gender ?? "Unknown")</p>
-                    <p><strong>Race:</strong> @(Hero.Appearance?.Race ?? "Unknown")</p>
+                    <p><strong>Gender:</strong> @DisplayHelper.OrUnknown(Hero.Appearance?.Gender)</p>
+                    <p><strong>Race:</strong> @DisplayHelper.OrUnknown(Hero.Appearance?.Race)</p>
                     <p><strong>Height:</strong> @(Hero.Appearance?.Height is not null ? string.Join(", ", Hero.Appearance.Height) : "Unknown")</p>
                     <p><strong>Weight:</strong> @(Hero.Appearance?.Weight is not null ? string.Join(", ", Hero.Appearance.Weight) : "Unknown")</p>
-                    <p><strong>Eye colour:</strong> @(Hero.Appearance?.EyeColor ?? "Unknown")</p>
-                    <p><strong>Hair colour:</strong> @(Hero.Appearance?.HairColor ?? "Unknown")</p>
+                    <p><strong>Eye colour:</strong> @DisplayHelper.OrUnknown(Hero.Appearance?.EyeColor)</p>
+                    <p><strong>Hair colour:</strong> @DisplayHelper.OrUnknown(Hero.Appearance?.HairColor)</p>
 
                     <hr />
 
                     <h5>Work and connections</h5>
-                    <p><strong>Occupation:</strong> @(Hero.Work?.Occupation ?? "Unknown")</p>
-                    <p><strong>Base:</strong> @(Hero.Work?.Base ?? "Unknown")</p>
-                    <p><strong>Group affiliations:</strong> @(Hero.Connections?.GroupAffiliation ?? "Unknown")</p>
-                    <p><strong>Relatives:</strong> @(Hero.Connections?.Relatives ?? "Unknown")</p>
+                    <p><strong>Occupation:</strong> @DisplayHelper.OrUnknown(Hero.Work?.Occupation)</p>
+                    <p><strong>Base:</strong> @DisplayHelper.OrUnknown(Hero.Work?.Base)</p>
+                    <p><strong>Group affiliations:</strong> @DisplayHelper.OrUnknown(Hero.Connections?.GroupAffiliation)</p>
+                    <p><strong>Relatives:</strong> @DisplayHelper.OrUnknown(Hero.Connections?.Relatives)</p>
                 </div>
 
                 <div class="modal-footer">
